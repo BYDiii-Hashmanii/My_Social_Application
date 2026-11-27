@@ -1,0 +1,33 @@
+<div class="content-grid">
+  <section class="feed-column">
+    <div class="section-heading">
+      <div><span class="eyebrow">YOUR COMMUNITY</span><h1>Latest moments</h1></div>
+      <a routerLink="/create" class="primary-button small">＋ New post</a>
+    </div>
+    <div *ngIf="loading" class="state-card">Loading posts...</div>
+    <div *ngIf="error" class="state-card error">{{ error }} <button class="link-button" (click)="loadPosts()">Try again</button></div>
+    <div *ngIf="!loading && !error && posts.length === 0" class="state-card">
+      <div class="empty-icon">▧</div><h3>It's quiet here</h3><p>Be the first to share a moment.</p><a routerLink="/create" class="primary-button">Create a post</a>
+    </div>
+    <article class="post-card" *ngFor="let post of posts">
+      <div class="post-top">
+        <div class="avatar">{{ (post.user?.username || 'U').charAt(0).toUpperCase() }}</div>
+        <div class="post-author"><strong>{{ post.user?.username || 'Mosaic user' }}</strong><span>{{ post.createdAt | date:'mediumDate' }}</span></div>
+      </div>
+      <img class="post-image" [src]="post.image" [alt]="post.caption || 'Shared post image'">
+      <div class="post-content">
+        <div class="post-actions"><span>♡</span><span>▢</span></div>
+        <p class="caption" *ngIf="post.caption"><strong>{{ post.user?.username }}</strong> {{ post.caption }}</p>
+        <p class="muted" *ngIf="!post.caption">No caption</p>
+      </div>
+    </article>
+  </section>
+  <aside class="side-note">
+    <div class="side-card">
+      <span class="eyebrow">A SIMPLE REMINDER</span>
+      <h3>Share what makes your day.</h3>
+      <p>A photo, a place, or a small win. Your moments belong here.</p>
+      <a routerLink="/create" class="side-link">Share a moment <span>→</span></a>
+    </div>
+  </aside>
+</div>

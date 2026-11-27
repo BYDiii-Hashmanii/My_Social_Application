@@ -1,0 +1,16 @@
+<section class="auth-layout">
+  <div class="auth-intro">
+    <span class="eyebrow">A little space for your moments</span>
+    <h1>Good things are better when <em>shared.</em></h1>
+    <p>Connect with people and keep the moments that matter in one simple place.</p>
+    <div class="mini-art"><span>✦</span><span>◌</span><span>▧</span></div>
+  </div>
+  <form class="form-card" (ngSubmit)="submit()">
+    <div class="card-heading"><span class="brand-mark">m</span><h2>Welcome back</h2><p>Log in to continue to Mosaic.</p></div>
+    <label>Email address<input type="email" name="email" [(ngModel)]="email" placeholder="you@example.com" required></label>
+    <label>Password<input type="password" name="password" [(ngModel)]="password" placeholder="Your password" required></label>
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <button class="primary-button full" type="submit" [disabled]="loading">{{ loading ? 'Logging in...' : 'Log in' }}</button>
+    <p class="switch-auth">New to Mosaic? <a routerLink="/register">Create an account</a></p>
+  </form>
+</section>

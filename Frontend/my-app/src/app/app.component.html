@@ -1,0 +1,19 @@
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" routerLink="/feed"><span class="brand-mark">m</span> mosaic</a>
+    <nav *ngIf="auth.token" class="main-nav">
+      <a routerLink="/feed" routerLinkActive="active"><span>⌂</span> Feed</a>
+      <a routerLink="/create" routerLinkActive="active"><span>＋</span> Create</a>
+      <a routerLink="/profile" routerLinkActive="active"><span>◉</span> My profile</a>
+    </nav>
+    <div class="top-actions">
+      <span *ngIf="auth.currentUser() as user" class="welcome-user">Hi, {{ user.username }}</span>
+      <button *ngIf="auth.token" class="text-button" (click)="logout()">Log out</button>
+      <a *ngIf="!auth.token" class="text-button" routerLink="/login">Log in</a>
+    </div>
+  </header>
+  <main class="page-wrap">
+    <router-outlet></router-outlet>
+  </main>
+  <footer class="footer">Mosaic <span>·</span> Share your everyday moments</footer>
+</div>

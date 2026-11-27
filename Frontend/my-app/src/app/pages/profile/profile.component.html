@@ -1,0 +1,25 @@
+<section class="profile-page">
+  <div class="profile-header">
+    <div class="profile-avatar">{{ (auth.currentUser()?.username || 'U').charAt(0).toUpperCase() }}</div>
+    <div class="profile-info">
+      <span class="eyebrow">YOUR SPACE</span>
+      <h1>{{ auth.currentUser()?.username || 'Your profile' }}</h1>
+      <p>{{ auth.currentUser()?.email }}</p>
+      <div class="post-count"><strong>{{ posts.length }}</strong> posts</div>
+    </div>
+    <a routerLink="/create" class="primary-button small">＋ Create post</a>
+  </div>
+  <div class="gallery-heading"><h2>Your posts</h2><span>Only you can see this collection here</span></div>
+  <div *ngIf="loading" class="state-card">Loading your posts...</div>
+  <div *ngIf="error" class="state-card error">{{ error }}</div>
+  <div class="empty-profile" *ngIf="!loading && !error && posts.length === 0">
+    <div class="empty-icon">▧</div><h3>No posts yet</h3><p>Your shared photos will appear here.</p>
+    <a routerLink="/create" class="primary-button">Create your first post</a>
+  </div>
+  <div class="photo-grid" *ngIf="!loading && posts.length">
+    <article class="photo-tile" *ngFor="let post of posts">
+      <img [src]="post.image" [alt]="post.caption || 'Your post'">
+      <div class="tile-caption" *ngIf="post.caption">{{ post.caption }}</div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+<section class="create-layout">
+  <div class="create-intro">
+    <span class="eyebrow">MAKE A MEMORY</span>
+    <h1>Share a moment.</h1>
+    <p>Choose a photo and add a few words. That's all it takes.</p>
+    <a routerLink="/feed" class="back-link">← Back to feed</a>
+  </div>
+  <form class="create-card" (ngSubmit)="submit()">
+    <div class="create-card-head"><h2>New post</h2><span>01 / 01</span></div>
+    <label class="upload-area" [class.has-image]="previewUrl">
+      <img *ngIf="previewUrl" [src]="previewUrl" alt="Selected image preview">
+      <ng-container *ngIf="!previewUrl">
+        <span class="upload-icon">＋</span><strong>Choose an image</strong><small>JPG, PNG or WEBP</small>
+      </ng-container>
+      <input type="file" accept="image/*" (change)="onFileSelected($event)">
+    </label>
+    <label class="caption-label">Caption <span>Optional</span>
+      <textarea name="caption" [(ngModel)]="caption" rows="4" maxlength="500" placeholder="Write something about this moment..."></textarea>
+    </label>
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <button class="primary-button full" type="submit" [disabled]="loading">{{ loading ? 'Publishing...' : 'Publish post' }}</button>
+  </form>
+</section>
